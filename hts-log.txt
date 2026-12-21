@@ -1,0 +1,168 @@
+BLOG SECTION CODE
+
+<div class="sis-letest-blog-section sisf-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 position-relative">
+                <div class="sisf-sis-section-title text-center sis-section-title">
+                    <span class="sisf-m-subtitle sis-text-anime-style-3">INSIGHTS & GUIDES</span>
+                    <h2 class="sisf-m-title sis-text-anime-style-3">Helpful Insights For <span
+                            class="sisf-e-colored">Your Study <br> Abroad Journey</span></h2>
+                    <div class="sisf-m-text" data-aos="fade-up" data-aos-delay="100">
+                        <p>Explore expert tips, destination guides, visa updates, scholarship advice, and useful
+                            resources to help <br> you make informed decisions about studying abroad.</p>
+                    </div>
+                </div>
+                <div class="sisf-sis-top-left-image aos-init aos-animate" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="sisf-animated-top sisf-swing">
+                        <figure>
+                            <img src="images/page-visa-image1.svg" alt="Vistara">
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="sis-letest-blog-item sis-f-letest-blog-item bg-white p-3 sis-radius" data-aos="fade-up"
+                    data-aos-delay="100">
+                    <div class="sisf-e-inner position-relative">
+                        <div class="sisf-e-media-holder mb-4">
+                            <div class="sisf-e-media">
+                                <div class="sisf-e-media-image">
+                                    <a href="blog-single.html" class="d-block">
+                                        <figure>
+                                            <img src="images/blog_image_1.jpg" class="w-100" alt="Vistara">
+                                        </figure>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sisf-e-content">
+                            <div class="post-meta-list-after mb-2">
+                                <a href="blogs.html" class="sisf-meta-date me-4">
+                                    <span class="pe-1"><i class="ri-calendar-line"></i></span>
+                                    <span>12 AUG 2026</span>
+                                </a>
+                                <a href="blogs.html" class="sisf-post-cat position-relative">
+                                    <span class="pe-1"><i class="ri-price-tag-3-line"></i></span>
+                                    <span>STUDY ABROAD</span>
+                                </a>
+                            </div>
+                            <div class="sisf-e-text">
+                                <div class="sisf-e-title-wraper mb-2">
+                                    <h2 class="sisf-e-title sis-comman-title entry-title">
+                                        <a class="sisf-e-title-link blog-title-link" href="blog-single.html">
+                                            How To Choose The Right University Abroad
+                                        </a>
+                                    </h2>
+                                </div>
+                                <div class="sisf-e-text">
+                                    <p class="sisf-e-discription sis-page-text-line mb-0">Find the right university
+                                        and course based on your academic background, career goals, and future
+                                        aspirations.</p>
+                                </div>
+                                <div class="sisf-m-btn">
+                                    <a href="blog-single.html" class="sis-btn-outlined sisf-e-colored">Read More <i
+                                            class="ri-arrow-right-long-line"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="sis-letest-blog-item sis-f-letest-blog-item bg-white p-3 sis-radius right"
+                    data-aos="fade-up" data-aos-delay="100">
+                    <div class="sisf-e-inner position-relative">
+                        <div class="sisf-e-media-holder">
+                            <div class="sisf-e-media">
+                                <div class="sisf-e-media-image">
+                                    <a href="blog-single.html" class="d-block">
+                                        <figure>
+                                            <img src="images/blog_image_2.jpg" class="w-100" alt="Vistara">
+                                        </figure>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sisf-e-content">
+                            <div class="post-meta-list-after mb-2">
+                                <a href="blogs.html" class="sisf-meta-date me-4">
+                                    <span class="pe-1"><i class="ri-calendar-line"></i></span>
+                                    <span>08 AUG 2026</span>
+                                </a>
+                                <a href="blogs.html" class="sisf-post-cat position-relative">
+                                    <span class="pe-1"><i class="ri-price-tag-3-line"></i></span>
+                                    <span>STUDENT VISA</span>
+                                </a>
+                            </div>
+                            <div class="sisf-e-text">
+                                <div class="sisf-e-title-wraper mb-2">
+                                    <h2 class="sisf-e-title sis-comman-title entry-title">
+                                        <a class="sisf-e-title-link blog-title-link" href="blog-single.html">
+                                            Student Visa Guide: What You Need To Know
+                                        </a>
+                                    </h2>
+                                </div>
+                                <div class="sisf-e-text">
+                                    <p class="sisf-e-discription sisf-page-text-line mb-0">Understand the key
+                                        requirements and steps for your student visa.</p>
+                                </div>
+                                <div class="sisf-m-btn">
+                                    <a href="blog-single.html" class="sis-btn-outlined sisf-e-colored">Read More <i
+                                            class="ri-arrow-right-long-line"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sis-letest-blog-item sis-f-letest-blog-item bg-white p-3 sis-radius right"
+                    data-aos="fade-up" data-aos-delay="300">
+                    <div class="sisf-e-inner position-relative">
+                        <div class="sisf-e-media-holder">
+                            <div class="sisf-e-media">
+                                <div class="sisf-e-media-image">
+                                    <a href="blog-single.html" class="d-block">
+                                        <figure>
+                                            <img src="images/blog_image_3.jpg" class="w-100" alt="Vistara">
+                                        </figure>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sisf-e-content">
+                            <div class="post-meta-list-after mb-2">
+                                <a href="blogs.html" class="sisf-meta-date me-4">
+                                    <span class="pe-1"><i class="ri-calendar-line"></i></span>
+                                    <span>04 AUG 2026</span>
+                                </a>
+                                <a href="blogs.html" class="sisf-post-cat position-relative">
+                                    <span class="pe-1"><i class="ri-price-tag-3-line"></i></span>
+                                    <span>DESTINATIONS</span>
+                                </a>
+                            </div>
+                            <div class="sisf-e-text">
+                                <div class="sisf-e-title-wraper mb-2">
+                                    <h2 class="sisf-e-title sis-comman-title entry-title">
+                                        <a class="sisf-e-title-link blog-title-link" href="blog-single.html">
+                                            Top Study Abroad Destinations For Students
+                                        </a>
+                                    </h2>
+                                </div>
+                                <div class="sisf-e-text">
+                                    <p class="sisf-e-discription sisf-page-text-line mb-0">Explore popular
+                                        destinations and opportunities for international students.</p>
+                                </div>
+                                <div class="sisf-m-btn">
+                                    <a href="blog-single.html" class="sis-btn-outlined sisf-e-colored">Read More <i
+                                            class="ri-arrow-right-long-line"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
