@@ -1,8 +1,7 @@
-require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const nodemailer = require('nodemailer');
-const cors = require('cors'); 
+const cors = require('cors'); // CORS add kiya
 
 let PORT = 8080;
 
@@ -15,16 +14,19 @@ app.use(cors());
 
 // Sirf website aur img folder public hain
 app.use('/img', express.static(path.join(root, 'img')));
-app.use(express.static(site));
-app.get('/', (req, res) => res.sendFile(path.join(site, 'home-page-2.html')));
+app.use('/vistara-html.wpthemeverse.com', express.static(site));
+app.get('/', (req, res) => res.sendFile(path.join(root, 'index.html')));
+app.get('/index.html', (req, res) => res.sendFile(path.join(root, 'index.html')));
+app.get('/terms.html', (req, res) => res.sendFile(path.join(root, 'terms.html')));
+app.get('/thank-you.html', (req, res) => res.sendFile(path.join(root, 'thank-you.html')));
 
 app.use(express.json({ limit: '10kb' }));
 
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: { 
-    user: process.env.EMAIL_USER, 
-    pass: process.env.EMAIL_PASS 
+    user: 'enquiryadkeymedia@gmail.com', 
+    pass: 'ocpdanihxrmzlqid' 
   },
 });
 
@@ -39,7 +41,7 @@ function limit(req, res, next) {
   const now = Date.now();
   const recent = (hits.get(req.ip) || []).filter((t) => now - t < 10 * 60 * 1000);
   if (recent.length >= 5) {
-    return res.status(429).json({ error: 'try after sometime' });
+    return res.status(429).json({ error: 'Thodi der baad try karein' });
   }
   hits.set(req.ip, [...recent, now]);
   next();
@@ -50,7 +52,7 @@ app.post('/api/enquiry', limit, async (req, res) => {
   const { name, phone, email, service, message } = body;
 
   if (!name || !phone || !email) {
-    return res.status(400).json({ error: 'Name, Phone aur Email is required' });
+    return res.status(400).json({ error: 'Name, Phone aur Email zaroori hain' });
   }
 
   const rows = { Name: name, Phone: phone, Email: email, Service: service, Message: message };
@@ -65,8 +67,8 @@ app.post('/api/enquiry', limit, async (req, res) => {
   try {
     await transporter.sendMail({
       // Sahi format: "Display Name" <email@gmail.com>
-      from: `"Consigner Website" ${process.env.EMAIL_USER}`,
-      to: process.env.MAIL_TO,
+      from: '"Consigner Website" <enquiryadkeymedia@gmail.com>',
+      to: 'yadavabhas871@gmail.com',
       replyTo: String(email),
       subject: `New Enquiry - ${String(name).slice(0, 80)}`,
       html,
