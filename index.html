@@ -3268,77 +3268,179 @@
         </form>
     </dialog>
 
-    <script>
-        (function () {
-            var popup = document.getElementById('cgPopup');
+   <script>
+(function () {
+    'use strict';
 
-            function openPopup() {
-                if (!popup.open) popup.showModal();
+    var popup = document.getElementById('cgPopup');
+
+    function openPopup() {
+        if (popup && !popup.open) {
+            if (typeof popup.showModal === 'function') popup.showModal();
+            else popup.setAttribute('open', '');
+        }
+    }
+
+    if (popup) {
+        var closeBtn = popup.querySelector('.cg-close');
+        if (closeBtn) closeBtn.addEventListener('click', function () { popup.close(); });
+
+        popup.addEventListener('click', function (e) {
+            if (e.target === popup) popup.close();
+        });
+    }
+
+    // Floating form button
+    var box = document.querySelector('.floating-contact');
+    if (box && !box.querySelector('.fc-form')) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'fc-btn fc-form';
+        btn.setAttribute('aria-label', 'Open enquiry form');
+        btn.innerHTML = '<i class="ri-file-edit-line"></i>';
+        btn.addEventListener('click', openPopup);
+        box.appendChild(btn);
+    }
+
+    function showMessage(form, text, isError) {
+        var old = form.querySelector('.cg-msg');
+        if (old) old.remove();
+
+        var msg = document.createElement('div');
+        msg.className = 'cg-msg';
+        msg.style.cssText =
+            'padding:10px 12px;border-radius:8px;font-size:14px;margin-top:8px;' +
+            (isError
+                ? 'background:#fde8e8;color:#b9161b;border:1px solid #f5b5b5;'
+                : 'background:#e6f7ec;color:#0a7a3d;border:1px solid #b7e4c7;');
+        msg.textContent = text;
+        form.appendChild(msg);
+    }
+
+    async function sendEnquiry(e) {
+        e.preventDefault();
+
+        var form = e.target;
+        var button = form.querySelector('[type="submit"]');
+        var originalLabel = button ? button.innerHTML : '';
+        var data = Object.fromEntries(new FormData(form));
+
+        if (!data.name || !data.phone || !data.email || !data.service) {
+            showMessage(form, 'Kripya saari zaroori details bharein.', true);
+            return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+            showMessage(form, 'Sahi email address daalein.', true);
+            return;
+        }
+        if (!/^[\d+\-\s]{10,15}$/.test(data.phone)) {
+            showMessage(form, 'Sahi phone number daalein (10 digits).', true);
+            return;
+        }
+
+        if (button) {
+            button.disabled = true;
+            button.textContent = 'Sending...';
+        }
+
+        // Hamesha port 8080 wale server par hi bhejo
+        var api = 'http://localhost:8080/api/enquiry';
+
+        var sent = false;
+
+        try {
+            var res = await fetch(api, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (res.ok) {
+                sent = true;
+            } else {
+                var errData = await res.json().catch(function () { return {}; });
+                throw new Error(errData.error || 'Server error');
+            }
+        } catch (err) {
+            console.warn('API failed:', err.message);
+            sent = false;
+        }
+
+        if (sent) {
+            showMessage(form, '✅ Dhanyavaad! Aapki enquiry mil gayi. Hum jaldi contact karenge.', false);
+            window.location.href = 'thank-you.html';
+            form.reset();
+
+            // Popup 1.5s baad band
+            if (form.id === 'cgPopupForm' && popup) {
+                setTimeout(function () { popup.close(); }, 1500);
             }
 
-            popup.querySelector('.cg-close').addEventListener('click', function () {
-                popup.close();
-            });
+            // WhatsApp fallback button hatao agar pehle se ho
+            var oldWa = form.querySelector('.cg-wa-btn');
+            if (oldWa) oldWa.remove();
 
-            // Bahar (dark area) click karne par band
-            popup.addEventListener('click', function (e) {
-                if (e.target === popup) popup.close();
-            });
+        } else {
+            // Fallback: WhatsApp button
+            var waText = encodeURIComponent(
+                'Hello, mujhe enquiry karni hai:\n' +
+                'Name: ' + data.name + '\n' +
+                'Phone: ' + data.phone + '\n' +
+                'Email: ' + data.email + '\n' +
+                'Service: ' + data.service + '\n' +
+                'Message: ' + (data.message || '-')
+            );
 
-            // WhatsApp/Call ke saath teesra button
-            var box = document.querySelector('.floating-contact');
-            if (box) {
-                var btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'fc-btn fc-form';
-                btn.setAttribute('aria-label', 'Open enquiry form');
-                btn.innerHTML = '<i class="ri-file-edit-line"></i>';
-                btn.addEventListener('click', openPopup);
-                box.appendChild(btn);
+            showMessage(
+                form,
+                '⚠️ Server se connection nahi ho paya. Kripya WhatsApp par bhejein ya 092050 40600 par call karein.',
+                true
+            );
+
+            var waBtn = form.querySelector('.cg-wa-btn');
+            if (!waBtn) {
+                waBtn = document.createElement('a');
+                waBtn.className = 'cg-wa-btn';
+                waBtn.target = '_blank';
+                waBtn.rel = 'noopener';
+                waBtn.textContent = '📲 WhatsApp par bhejein';
+                waBtn.style.cssText =
+                    'display:block;margin-top:10px;padding:12px;border-radius:8px;' +
+                    'background:#25d366;color:#fff;font-weight:700;text-align:center;text-decoration:none;';
+                form.appendChild(waBtn);
             }
+            waBtn.href = 'https://wa.me/919205040600?text=' + waText;
+        }
 
-            // Popup aur footer, dono form ki details server ko
-            async function sendEnquiry(e) {
-                e.preventDefault();
-                var form = e.target;
-                var button = form.querySelector('[type="submit"]');
-                var label = button.innerHTML;
-                button.disabled = true;
-                button.textContent = 'Sending...';
+        if (button) {
+            button.disabled = false;
+            button.innerHTML = originalLabel;
+        }
+    }
 
-                try {
-                    var api = location.port === '5500'
-                        ? 'http://' + location.hostname + ':8080/api/enquiry'
-                        : '/api/enquiry';
-                    var res = await fetch(api, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(Object.fromEntries(new FormData(form)))
-                    });
-                   sessionStorage.setItem('cgSent', '1');
-window.location.href = 'thank-you.html';
-                } catch (err) {
-                    console.error(err);
-                    alert('Enquiry nahi ja payi. Please 092050 40600 par call karein.');
-                } finally {
-                    button.disabled = false;
-                    button.innerHTML = label;
-                }
-            }
+    ['cgPopupForm', 'footerEnquiryForm'].forEach(function (id) {
+        var form = document.getElementById(id);
+        if (form) {
+            form.addEventListener('submit', sendEnquiry);
+            form.setAttribute('novalidate', 'novalidate');
+        }
+    });
 
-            ['cgPopupForm', 'footerEnquiryForm'].forEach(function (id) {
-                var form = document.getElementById(id);
-                if (form) form.addEventListener('submit', sendEnquiry);
-            });
+    /* ========== PAGE LOAD / REFRESH PAR POPUP KHULE ========== */
+    // Har baar page refresh karne par popup khulega (koi sessionStorage block nahi)
+    window.addEventListener('load', function () {
+        setTimeout(function () {
+            openPopup();
+        }, 800); // 0.8 second baad popup open
+    });
 
-            // Site khulte hi popup
-            window.addEventListener('load', function () {
-                setTimeout(openPopup, 500);
-            });
-        })();
+    /* ========== POPUP ANIMATION STYLE ========== */
+    var style = document.createElement('style');
+    style.textContent = '#cgPopupForm .cg-msg{animation:fadeIn .3s ease}@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}';
+    document.head.appendChild(style);
 
-        if (!sessionStorage.getItem('cgSent')) setTimeout(openPopup, 500);
-    </script>
+})();
+</script>
 
     <style>
         /* Footer Form Styles */

@@ -1,41 +1,42 @@
 const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 const express = require('express');
 const nodemailer = require('nodemailer');
-const cors = require('cors'); // CORS add kiya
+const cors = require('cors');
 
-let PORT = 8080;
-
+const PORT = Number(process.env.PORT) || 8080;
+const EMAIL_USER = process.env.EMAIL_USER 
+const EMAIL_PASS = process.env.EMAIL_PASS 
+const MAIL_TO = process.env.MAIL_TO
 const app = express();
 const root = path.join(__dirname, '..');
 const site = path.join(root, 'vistara-html.wpthemeverse.com');
 
-// Live Server (port 5500) se request allow karne ke liye
 app.use(cors());
+app.use(express.json({ limit: '10kb' }));
 
-// Sirf website aur img folder public hain
+// Static folders
 app.use('/img', express.static(path.join(root, 'img')));
 app.use('/vistara-html.wpthemeverse.com', express.static(site));
+app.use(express.static(root)); // index.html aur baaki root files ke liye
+
 app.get('/', (req, res) => res.sendFile(path.join(root, 'index.html')));
 app.get('/index.html', (req, res) => res.sendFile(path.join(root, 'index.html')));
 app.get('/terms.html', (req, res) => res.sendFile(path.join(root, 'terms.html')));
 app.get('/thank-you.html', (req, res) => res.sendFile(path.join(root, 'thank-you.html')));
 
-app.use(express.json({ limit: '10kb' }));
-
 const transporter = nodemailer.createTransport({
   service: 'gmail',
-  auth: { 
-    user: 'enquiryadkeymedia@gmail.com', 
-    pass: 'ocpdanihxrmzlqid' 
+  auth: {
+    user: EMAIL_USER,
+    pass: EMAIL_PASS,
   },
 });
 
-// User ka text email HTML me safe rahe
 const clean = (value) =>
   String(value || '').trim().slice(0, 1000).replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// Spam limit
 const hits = new Map();
 function limit(req, res, next) {
   const now = Date.now();
@@ -66,9 +67,8 @@ app.post('/api/enquiry', limit, async (req, res) => {
 
   try {
     await transporter.sendMail({
-      // Sahi format: "Display Name" <email@gmail.com>
-      from: '"Consigner Website" <enquiryadkeymedia@gmail.com>',
-      to: 'yadavabhas871@gmail.com',
+      from: `"Consigner Website" <${EMAIL_USER}>`,
+      to: MAIL_TO,
       replyTo: String(email),
       subject: `New Enquiry - ${String(name).slice(0, 80)}`,
       html,
